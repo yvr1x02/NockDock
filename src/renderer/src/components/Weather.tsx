@@ -64,7 +64,7 @@ export function WeatherIcon({ code, day, size }: { code: number; day: boolean; s
       )}
       {sky === 'cloudy' && (
         <>
-          <path d="M6 15h8a3.4 3.4 0 0 0 0-6.8 4.4 4.4 0 0 0-8.4 1.4A2.7 2.7 0 0 0 6 15z" fill="#4f4949" />
+          <path d="M6 15h8a3.4 3.4 0 0 0 0-6.8 4.4 4.4 0 0 0-8.4 1.4A2.7 2.7 0 0 0 6 15z" fill="#958b8b" />
           {cloud}
         </>
       )}
