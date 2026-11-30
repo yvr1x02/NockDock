@@ -83,7 +83,7 @@ function createWindow(): void {
     alwaysOnTop: !!dock,
     skipTaskbar: !!dock,
     focusable: !dock,
-    backgroundColor: '#1C1A1A',
+    backgroundColor: '#2E2A2A',
     title: 'Nockdock',
     icon: app.isPackaged ? undefined : join(__dirname, '../../build/icon.png'),
     autoHideMenuBar: true,

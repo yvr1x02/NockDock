@@ -15,6 +15,7 @@
 - Music: the play/pause button follows what Windows is playing, with the track title.
 - After a touch on the dock, the pointer goes back where it was on the other monitors (Settings → General → Touch).
 - Lighter dark theme: background, cards and borders are easier to see on the dock screen.
+- Dark theme lighter still: brighter background and cards, borders and dividers that show on the dock screen (bold borders at least 3:1 against cards).
 - Twitch removed; the Scenes tab is now Games, with a gamepad icon.
 - Install works with pnpm 11+ and Electron 45.
 
