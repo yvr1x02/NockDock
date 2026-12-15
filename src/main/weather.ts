@@ -48,12 +48,12 @@ interface RawForecast {
 }
 
 /** Le prossime ore a passi di due, a partire dall'ora dopo quella attuale */
-export function nextHours(raw: RawForecast, now: Date, count = 4, step = 2): WeatherInfo['hours'] {
+export function nextHours(raw: RawForecast, now: Date, count = 4, step = 2): NonNullable<WeatherInfo['hours']> {
   const h = raw.hourly
   if (!h) return []
   const start = h.time.findIndex((iso) => new Date(iso).getTime() > now.getTime())
   if (start < 0) return []
-  const out: WeatherInfo['hours'] = []
+  const out: NonNullable<WeatherInfo['hours']> = []
   for (let i = start; i < h.time.length && out.length < count; i += step) {
     out.push({
       hour: new Date(h.time[i]).getHours(),
