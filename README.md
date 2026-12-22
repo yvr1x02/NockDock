@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/home.png" width="720" alt="Home: pick up the last project, alerts, commit streak" />
+  <img src="docs/screenshots/home.png" width="720" alt="Home: pick up the last project, what needs attention, now playing, recent projects, CPU and RAM" />
 </p>
 
 Nockdock is an Electron app for Windows designed for a 7" touch screen (1024×600, like the Waveshare 7inch HDMI LCD (H)) placed between or under your monitors. It works like a Stream Deck that knows your projects: it reads your git repos, starts dev servers, opens VS Code, the terminal and Claude Code, shows Vercel deploys and lets you control audio and monitors. A small pixel-art mascot, Yuyu, walks along the top bar and reacts to what you do.
@@ -22,13 +22,13 @@ No touch screen? It runs just as well in a normal 1024×600 window.
 
 - **Projects**: branch, uncommitted files and latest commits for every repo; one tap for VS Code, terminal, Claude Code, GitHub, Vercel, Supabase and the dev server. A **note for next time** for each project.
 - **On your phone**: starts the dev server on the network and shows a QR code to open it on your phone.
-- **Vercel**: latest deploy and a **QR code of the latest ready preview** to show to clients.
+- **Vercel**: latest deploy, a button to open the site, and a **QR code of the latest ready preview** to show to clients. Projects are matched to Vercel by their GitHub repo.
 - **Claude Code**: through hooks, the dock (and Yuyu) knows when Claude is working, waiting for you or done.
 - **Accounts**: up to 4 (e.g. Personal and Work), each with its own colour, browser profile (Brave, Chrome, Edge) and Vercel token. The dock switches account when you open a project.
-- **Desk**: per-app volume, master volume, audio output switching, monitor brightness (DDC/CI) and media keys.
+- **Desk**: per-app volume, master volume, audio output switching, monitor brightness (DDC/CI) and media keys that follow what Windows is playing.
 - **Games**: installed Steam games with covers.
-- **End-of-day recap**: today's commits across all repos and notes for tomorrow.
-- **Commit streak and levels**, idle screen with a big clock, snippets to copy, screenshot and lock PC.
+- **Rest screen**: a big clock with the weather of your city (Open-Meteo, no account).
+- **System**: CPU and RAM, snippets to copy, screenshot and lock PC, in Settings → System.
 - **Guided setup** on first launch and full **Settings** on the dock itself: no config files to edit.
 - **Make it yours**: dark or light theme (or follow Windows), any accent colour per account, tab order, which Home cards and project buttons to show, custom links per project, and Yuyu can be turned off.
 - **English and Italian**, automatic from Windows or chosen in Settings.
@@ -39,7 +39,8 @@ No touch screen? It runs just as well in a normal 1024×600 window.
   <img src="docs/screenshots/desk.png" width="360" alt="Desk: per-app volume, output, brightness" />
   <img src="docs/screenshots/settings.png" width="360" alt="Settings" /><br />
   <img src="docs/screenshots/home-light.png" width="360" alt="Light theme" />
-  <img src="docs/screenshots/settings-appearance.png" width="360" alt="Appearance settings" />
+  <img src="docs/screenshots/settings-appearance.png" width="360" alt="Appearance settings" /><br />
+  <img src="docs/screenshots/idle.png" width="360" alt="Rest screen: clock, weather and Yuyu" />
 </p>
 
 ## Requirements
@@ -51,9 +52,12 @@ No touch screen? It runs just as well in a normal 1024×600 window.
 
 ## Install
 
-Download the installer from the [latest release](https://github.com/yvr1x02/nockdock/releases/latest) and run it.
+There is no published release yet. Until then there are two ways to get the installer:
 
-The installer isn't code-signed yet, so Windows SmartScreen may show "Windows protected your PC": click **More info → Run anyway**. If you'd rather check the code first, build it yourself (below).
+- **From CI** (needs a GitHub account): open the latest green run on `main` in [Actions](https://github.com/yvr1x02/nockdock/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess), download `Nockdock-Setup` under _Artifacts_ and run it. Artifacts are kept for 14 days.
+- **From source**: build it yourself ([below](#build-from-source)).
+
+The installer isn't code-signed yet, so Windows SmartScreen may show "Windows protected your PC": click **More info → Run anyway**.
 
 On first launch the **guided setup** asks for:
 
@@ -88,7 +92,7 @@ If pnpm asks to approve install scripts, approve `electron`.
 Tokens are encrypted with your Windows account (Electron `safeStorage`) and stored in `%APPDATA%\Nockdock\secrets.json`, never in the config file and never shown in the interface.
 
 - **Vercel**: one token per account (vercel.com → Account Settings → Tokens). If an account's projects live in a team, add the team ID (`team_…`) in Settings → Accounts.
-- **Claude Code**: in Settings → Connections tap _Copy the hooks_ and paste them into `%USERPROFILE%\.claude\settings.json` (merge with any existing `"hooks"`). The dock only listens on `127.0.0.1:47321`.
+- **Claude Code**: in Settings → Connections tap _Connect Claude Code_. Nockdock adds its hooks to your Claude Code settings and leaves the rest as it is; _Disconnect_ removes them. It works for sessions opened after that. The dock only listens on `127.0.0.1:47321`.
 - **Steam**: libraries are found automatically.
 
 ## The Desk tab
