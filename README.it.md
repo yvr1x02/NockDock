@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/home.png" width="720" alt="Home" />
+  <img src="docs/screenshots/home.png" width="720" alt="Home: riprendi l'ultimo progetto, cosa richiede attenzione, musica in riproduzione, progetti recenti, CPU e RAM" />
 </p>
 
 Nockdock è un'app Electron per Windows pensata per uno schermo touch da 7" (1024×600, come il Waveshare 7inch HDMI LCD (H)) messo tra o sotto i monitor. Funziona come uno Stream Deck che conosce i tuoi progetti: legge i repo git, avvia i dev server, apre VS Code, il terminale e Claude Code, mostra i deploy di Vercel e controlla audio e monitor. Una piccola mascotte in pixel art, Yuyu, cammina nella barra in alto e reagisce a quello che fai.
@@ -22,13 +22,13 @@ Non hai uno schermo touch? Funziona anche in una normale finestra 1024×600.
 
 - **Progetti**: branch, file non committati e ultimi commit di ogni repo; un tocco per VS Code, terminale, Claude Code, GitHub, Vercel, Supabase e dev server. Una **nota per la prossima volta** per ogni progetto.
 - **Sul telefono**: avvia il dev server in rete e mostra il QR per aprirlo dal telefono.
-- **Vercel**: ultimo deploy e **QR dell'ultima preview pronta** da far vedere ai clienti.
+- **Vercel**: ultimo deploy, un pulsante per aprire il sito e **QR dell'ultima preview pronta** da far vedere ai clienti. Il progetto Vercel si trova da solo dal repo GitHub.
 - **Claude Code**: con gli hook il dock (e Yuyu) sa quando Claude lavora, aspetta il tuo ok o ha finito.
 - **Account**: fino a 4 (es. Personale e Lavoro), ognuno con colore, profilo del browser (Brave, Chrome, Edge) e token Vercel. L'account si allinea da solo al progetto che apri.
-- **Postazione**: volume per app, volume generale, uscita audio, luminosità dei monitor (DDC/CI) e tasti multimediali.
+- **Postazione**: volume per app, volume generale, uscita audio, luminosità dei monitor (DDC/CI) e tasti multimediali che seguono quello che Windows sta riproducendo.
 - **Giochi**: i giochi Steam installati con le copertine.
-- **Recap di fine giornata**: i commit di oggi da tutti i repo e le note per domani.
-- **Serie di commit e livelli**, schermata di riposo con orologio grande, snippet da copiare, screenshot e blocca PC.
+- **Schermata di riposo**: orologio grande e meteo della tua città (Open-Meteo, senza account).
+- **Sistema**: CPU e RAM, snippet da copiare, screenshot e blocca PC, in Impostazioni → Sistema.
 - **Setup guidato** al primo avvio e **Impostazioni** complete dal dock: nessun file da modificare.
 - **Tutto su misura**: tema scuro o chiaro (o come Windows), colore libero per ogni account, ordine delle schede, riquadri della Home e pulsanti dei progetti da mostrare, link personalizzati per progetto; Yuyu si può spegnere.
 - **Italiano e inglese**, automatico da Windows o scelto nelle Impostazioni.
@@ -42,9 +42,12 @@ Non hai uno schermo touch? Funziona anche in una normale finestra 1024×600.
 
 ## Installazione
 
-Scarica l'installer dall'[ultima release](https://github.com/yvr1x02/nockdock/releases/latest) e avvialo.
+Non c'è ancora una release pubblicata. Per ora l'installer si ottiene in due modi:
 
-L'installer non è ancora firmato, quindi Windows SmartScreen può mostrare "Windows ha protetto il PC": tocca **Ulteriori informazioni → Esegui comunque**. Se preferisci controllare il codice prima, compilalo tu (sotto).
+- **Dalla CI** (serve un account GitHub): apri l'ultima run verde di `main` in [Actions](https://github.com/yvr1x02/nockdock/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess), scarica `Nockdock-Setup` da _Artifacts_ e avvialo. Gli artifact restano 14 giorni.
+- **Dal codice**: compilalo tu ([sotto](#compilare-dal-codice)).
+
+L'installer non è ancora firmato, quindi Windows SmartScreen può mostrare "Windows ha protetto il PC": tocca **Ulteriori informazioni → Esegui comunque**.
 
 Al primo avvio il **setup guidato** chiede:
 
@@ -74,7 +77,7 @@ Se pnpm chiede di approvare gli script di installazione, approva `electron`.
 I token sono cifrati con il tuo account di Windows (`safeStorage` di Electron) e salvati in `%APPDATA%\Nockdock\secrets.json`, mai nel file di configurazione né mostrati nell'interfaccia.
 
 - **Vercel**: un token per account (vercel.com → Account Settings → Tokens). Se i progetti di un account stanno in un team, aggiungi l'ID del team (`team_…`) in Impostazioni → Account.
-- **Claude Code**: in Impostazioni → Collegamenti tocca _Copia gli hook_ e incollali in `%USERPROFILE%\.claude\settings.json` (se il file ha già `"hooks"`, unisci le voci). Il dock ascolta solo su `127.0.0.1:47321`.
+- **Claude Code**: in Impostazioni → Collegamenti tocca _Collega Claude Code_. Nockdock aggiunge i suoi hook alle impostazioni di Claude Code e lascia il resto com'è; _Scollega_ li toglie. Vale per le sessioni aperte dopo. Il dock ascolta solo su `127.0.0.1:47321`.
 - **Steam**: le librerie vengono trovate da sole.
 
 ## La scheda Postazione
